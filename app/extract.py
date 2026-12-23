@@ -1,7 +1,8 @@
 """PDF -> clean text pages (handles 2-column layout, overprinted bold text, headers/footers)."""
 import re
 import pymupdf  # pip install pymupdf
-NOISE = re.compile(r"^(Reprint \d{4}-\d{2}|SCIENCE|SOUND|OUND|\d{1,3})$", re.I)
+NOISE = re.compile(r"^(Reprint \d{4}-\d{2}|SCIENCE|SOUND|OUND)$", re.I)
+PAGE_NO = re.compile(r"^\s*\d{1,3}\s*$", re.M)  # a line that is only a short number
 def _dedupe_lines(text: str) -> str:
     """Bold text in this PDF is printed 5x ('Fig. 11.7:' repeated). Collapse repeats."""
     out = []
@@ -31,7 +32,10 @@ def extract_pages(pdf_path: str):
             return (col, round(b[1]), b[0])
 
         blocks.sort(key=key)
-        text = "\n".join(b[4] for b in blocks)
+        # a lone number is the page number only in the bottom tenth of the page;
+        # anywhere else it is data, like 965 in the table of speeds
+        foot = page.rect.height * 0.9
+        text = "\n".join(PAGE_NO.sub("", b[4]) if b[1] > foot else b[4] for b in blocks)
         text = _dedupe_lines(text)
         if text:
             pages.append({"page": i, "text": text})
