@@ -37,7 +37,8 @@ def extract_pages(pdf_path: str):
         foot = page.rect.height * 0.9
         text = "\n".join(PAGE_NO.sub("", b[4]) if b[1] > foot else b[4] for b in blocks)
         text = _dedupe_lines(text)
-        if text:
+        # Sound.pdf holds page 10 twice; a repeated page would fill the top 4 with copies
+        if text and all(text != p["text"] for p in pages):
             pages.append({"page": i, "text": text})
     total_chars = sum(len(p["text"]) for p in pages)
     if total_chars < 200:
