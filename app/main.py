@@ -59,7 +59,7 @@ def chat(body: ChatIn):
     q = body.question.strip()
 
     if not q:
-        raise HTTPException(400, "Empty question")
+        raise HTTPException(422, "Empty question")
     res = rag.answer(q, chunks, vecs)
     if IMG_VECS is None:
         IMG_VECS = images.build_image_index(IMAGES)
