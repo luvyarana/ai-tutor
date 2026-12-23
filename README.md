@@ -1,6 +1,6 @@
 # AI Tutor: ask a chapter, get an answer and a picture
 
-**Demo video:** [watch it here](docs/AI_tutor_demo.mp4) (2 min 54 s, a full-screen recording without sound)
+**Demo video:** [AI_tutor_demo.mp4](docs/AI_tutor_demo.mp4) (2 min 54 s, a full-screen recording without sound). If GitHub doesn't play it, click **View raw** to download it.
 
 Upload a chapter PDF and ask a question. The tutor answers using only that chapter, and shows a diagram when one clearly fits. If the chapter doesn't have the answer, it says so.
 
