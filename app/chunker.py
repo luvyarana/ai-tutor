@@ -67,10 +67,5 @@ def chunk_pages(pages, target_words=140, overlap_words=30):
                     buf_pages.add(p["page"])
                     if _words(" ".join(buf)) >= target_words:
                         flush()
-                continue
-                buf.append(s)
-                buf_pages.add(p["page"])
-                if _words(" ".join(buf)) >= target_words:
-                    flush()
     flush()
     return chunks
