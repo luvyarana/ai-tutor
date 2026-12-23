@@ -59,7 +59,7 @@ Chunk sizes compared on the 20 test questions (14 from the chapter, 6 that it do
 | Words per chunk | Chunks | Right text in the top 4 | Right text in first place | Lowest chapter score | Highest off-topic score |
 | --- | --- | --- | --- | --- | --- |
 | 80 | 112 | 14 of 14 | 14 of 14 | 0.66 | 0.72 |
-| **140** | **51** | **14 of 14** | **14 of 14** | **0.65** | **0.72** |
+| **140** | **50** | **14 of 14** | **14 of 14** | **0.65** | **0.72** |
 | 250 | 26 | 14 of 14 | 14 of 14 | 0.62 | 0.69 |
 
 All three sizes found the right text every time, so the choice is about what the model reads. Four chunks of 250 words are about 1,000 words, which is a lot for a small model, and real questions scored lower. Four chunks of 80 words are only about 320 words, so one idea can be split. 140 words is the middle.
@@ -129,7 +129,7 @@ The temperature is 0.2, so answers stay close to the text and change little betw
 
 ```bash
 curl -F "file=@Sound.pdf" http://127.0.0.1:8000/upload
-# {"topicId":"e172f0278f09","pages":13,"chunks":51}
+# {"topicId":"e172f0278f09","pages":13,"chunks":50}
 
 curl -H "Content-Type: application/json" \
   -d '{"topicId":"e172f0278f09","question":"How do we produce voice?"}' \
@@ -157,7 +157,7 @@ python -m scripts.eval Sound.pdf 80     # the same with 80-word chunks
 | Right answer, or rightly refused | 14 of 20 | 20 of 20 |
 | Right picture, or rightly none | 8 of 20 | 20 of 20 |
 | Right text among the 4 chunks | 13 of 14 | 14 of 14 |
-| Chunks in the chapter | 55 | 51 |
+| Chunks in the chapter | 55 | 50 |
 
 Five of the six off-topic questions passed the old cut-off and reached the model. It refused four of them itself, but the code still treated those as answers and added a picture to each.
 
