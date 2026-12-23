@@ -1,5 +1,7 @@
 # AI Tutor: ask a chapter, get an answer and a picture
 
+**Demo video:** [watch it here](docs/AI_tutor_demo.mp4) (2 min 54 s, a full-screen recording without sound)
+
 Upload a chapter PDF and ask a question. The tutor answers using only that chapter, and shows a diagram when one clearly fits. If the chapter doesn't have the answer, it says so.
 
 It runs on your own computer with free models, so it needs no API key. The code started from the course handout's baseline. Section 6 lists what was changed, with the results before and after.
