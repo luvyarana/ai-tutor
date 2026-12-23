@@ -1,7 +1,7 @@
 """Sentence-aware chunking with overlap. Keeps page + section metadata."""
 import re
 SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
-HEAD = re.compile(r"^(\d{1,2}\.\d(?:\.\d)?)\s+([A-Za-z].{2,80})$")
+HEAD = re.compile(r"^(\d{1,2}\.\d(?:\.\d)?)\s+([A-Z].{2,80})$")  # "1.5 km?" is not a heading
 def _words(s):
     return len(s.split())
 def chunk_pages(pages, target_words=140, overlap_words=30):
