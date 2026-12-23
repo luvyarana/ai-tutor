@@ -1,11 +1,15 @@
 import os, tempfile, uuid
-import numpy as np
+import httpx, numpy as np
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from . import config as C, extract, chunker, llm, store, rag, images
 app = FastAPI(title="AI Tutor")
+@app.exception_handler(httpx.HTTPError)
+def model_down(request, exc):  # any failed call to Ollama ends here, not in a bare 500
+    msg = "The local model is not answering. Check that Ollama is running and both models are installed."
+    return JSONResponse({"detail": msg}, status_code=503)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 IMAGES = images.load_images()
 IMG_VECS = None  # built lazily on first use so the server starts even if Ollama is slow
